@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="'Relatório · ' + ${mesLabel}">Relatório mensal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="shell">
+    <header class="topbar">
+        <div class="brand">Finanças</div>
+        <nav class="nav">
+            <a th:href="@{/}">Registrar</a>
+            <a th:href="@{/mes}">Mês</a>
+        </nav>
+    </header>
+
+    <section class="card">
+        <div class="month-nav">
+            <a class="btn btn-secondary" th:href="${mesAnteriorPath}">← Anterior</a>
+            <a class="btn btn-secondary" th:href="${mesProximoPath}">Próximo →</a>
+        </div>
+
+        <h1 th:text="${mesLabel}">Março de 2026</h1>
+        <p class="lead">Totais e lista do mês.</p>
+
+        <div th:if="${erro}" class="flash flash-erro" th:text="${erro}">erro</div>
+
+        <div class="summary">
+            <div class="stat">
+                <span>Total</span>
+                <strong th:text="${totalFormatado}">R$ 0,00</strong>
+            </div>
+            <div class="stat">
+                <span>Lançamentos</span>
+                <strong th:text="${relatorio.quantidade()}">0</strong>
+            </div>
+        </div>
+
+        <h2 class="section-title">Por descrição</h2>
+        <ul class="list" th:if="${!relatorio.porDescricao().isEmpty()}">
+            <li th:each="item : ${relatorio.porDescricao()}">
+                <div>
+                    <div th:text="${item.descricao()}">mercado</div>
+                    <div class="meta" th:text="${item.quantidade()} + ' lançamento(s)'">1</div>
+                </div>
+                <strong th:text="${@dinheiro.format(item.total())}">R$ 0,00</strong>
+            </li>
+        </ul>
+        <p class="empty" th:if="${relatorio.porDescricao().isEmpty()}">Nenhum gasto neste mês.</p>
+
+        <h2 class="section-title">Por dia</h2>
+        <div th:if="${relatorio.porDia().isEmpty()}" class="empty">Nada registrado ainda.</div>
+        <div class="day-block" th:each="dia : ${relatorio.porDia()}">
+            <div class="day-head">
+                <span th:text="${#temporals.format(dia.dia(), 'dd/MM/yyyy')}">01/03/2026</span>
+                <span th:text="${@dinheiro.format(dia.total())}">R$ 0,00</span>
+            </div>
+            <ul class="list">
+                <li th:each="item : ${dia.itens()}">
+                    <div>
+                        <div th:text="${item.descricao()}">mercado</div>
+                        <div class="meta" th:text="${#temporals.format(item.registradoEm(), 'HH:mm')}">14:30</div>
+                    </div>
+                    <strong th:text="${@dinheiro.format(item.valor())}">R$ 0,00</strong>
+                </li>
+            </ul>
+        </div>
+
+        <div class="actions">
+            <a class="btn btn-primary" th:href="@{/}">Novo gasto</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>
