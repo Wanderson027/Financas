@@ -52,7 +52,7 @@ public class AcessoService {
         cookie.setHttpOnly(true);
         cookie.setPath("/");
         cookie.setMaxAge(appProperties.getCookieMaxAgeDays() * 24 * 60 * 60);
-        cookie.setSecure(false);
+        cookie.setSecure(appProperties.isCookieSecure());
         response.addCookie(cookie);
     }
 

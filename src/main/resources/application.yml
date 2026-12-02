@@ -30,6 +30,7 @@ app:
   timezone: America/Sao_Paulo
   cookie-name: financas_acesso
   cookie-max-age-days: 365
+  cookie-secure: false
 
 ---
 spring:
@@ -41,3 +42,23 @@ spring:
     username: ${DATABASE_USERNAME}
     password: ${DATABASE_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${PGHOST}:${PGPORT}/${PGDATABASE}
+    username: ${PGUSER}
+    password: ${PGPASSWORD}
+    driver-class-name: org.postgresql.Driver
+  thymeleaf:
+    cache: true
+  h2:
+    console:
+      enabled: false
+server:
+  forward-headers-strategy: framework
+app:
+  cookie-secure: true

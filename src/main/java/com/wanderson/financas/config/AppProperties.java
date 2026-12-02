@@ -9,6 +9,7 @@ public class AppProperties {
     private String timezone = "America/Sao_Paulo";
     private String cookieName = "financas_acesso";
     private int cookieMaxAgeDays = 365;
+    private boolean cookieSecure = false;
 
     public String getAccessToken() {
         return accessToken;
@@ -40,5 +41,13 @@ public class AppProperties {
 
     public void setCookieMaxAgeDays(int cookieMaxAgeDays) {
         this.cookieMaxAgeDays = cookieMaxAgeDays;
+    }
+
+    public boolean isCookieSecure() {
+        return cookieSecure;
+    }
+
+    public void setCookieSecure(boolean cookieSecure) {
+        this.cookieSecure = cookieSecure;
     }
 }
