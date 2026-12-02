@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registrar gasto · Finanças</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<div class="shell">
+    <header class="topbar">
+        <div class="brand">Finanças</div>
+        <nav class="nav">
+            <a th:href="@{/}">Registrar</a>
+            <a th:href="@{/mes}">Mês</a>
+        </nav>
+    </header>
+
+    <section class="card">
+        <h1>Registrar gasto</h1>
+        <p class="lead">Um campo só. Digite o valor e a descrição.</p>
+
+        <div th:if="${sucesso}" class="flash flash-ok" th:text="${sucesso}">ok</div>
+        <div th:if="${erro}" class="flash flash-erro" th:text="${erro}">erro</div>
+
+        <form th:action="@{/}" th:object="${form}" method="post">
+            <label for="entrada">Gasto</label>
+            <input
+                    id="entrada"
+                    class="entrada"
+                    type="text"
+                    name="entrada"
+                    th:field="*{entrada}"
+                    placeholder="45,90 mercado"
+                    autocomplete="off"
+                    autofocus
+                    required>
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Salvar</button>
+                <a class="btn btn-secondary" th:href="@{/mes}">Ver mês</a>
+            </div>
+        </form>
+
+        <p class="hint">
+            Atalho por URL:
+            <code>?v=45.90&amp;d=mercado</code>
+        </p>
+    </section>
+</div>
+</body>
+</html>
