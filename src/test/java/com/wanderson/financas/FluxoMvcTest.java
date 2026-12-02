@@ -38,6 +38,13 @@ class FluxoMvcTest {
     }
 
     @Test
+    void healthPublicoSemToken() throws Exception {
+        mockMvc.perform(get("/health"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("UP")));
+    }
+
+    @Test
     void liberaComQueryEGravaCookie() throws Exception {
         mockMvc.perform(get("/").param("k", "test-token"))
                 .andExpect(status().isOk())

@@ -20,6 +20,6 @@ public class AppConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(acessoInterceptor)
                 .addPathPatterns("/**")
-                .excludePathPatterns("/css/**", "/error", "/favicon.ico", "/acesso-negado");
+                .excludePathPatterns("/css/**", "/error", "/favicon.ico", "/acesso-negado", "/health");
     }
 }
